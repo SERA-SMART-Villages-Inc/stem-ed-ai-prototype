@@ -1,16 +1,17 @@
 # STRYKR AI: Your AI Guru — Launch Sprint Prompt (v3, for T3 Code)
 
-> **How to run it:** In T3 Code, open the `platform` project and start a **New thread**. Paste everything below the line. Fill every `{{PLACEHOLDER}}` first, or leave it and the agent will ask at the stage that needs it.
+> **How to run it:** In T3 Code, add the folder `E:\strykr-campaign` as a project (it is a git repo on branch `strykr-launch`) and start a **New thread** in it. Paste everything below the line. Fill every `{{PLACEHOLDER}}` first, or leave it and the agent will ask at the stage that needs it.
+> **Already done:** `E:\strykr-campaign` exists, `git init` ran, and branch `strykr-launch` is checked out.
 > **Before pasting:**
-> - Create a branch: `git checkout -b strykr-launch`. The prompt keeps all work off `master`.
+> - Confirm that the bottom bar in T3 Code shows branch `strykr-launch`.
 > - Pick the strongest free model you have. If it's DeepSeek V4.1 Flash, the stage gates below keep each step small enough for it.
 > - The thread runs in **Full access** mode, so T3 Code won't ask before running commands. The approval gates in §2 are the only safety net. Don't skip them.
 
 ---
 
 ## 0. Executor context (T3 Code)
-- You are running inside **T3 Code**, a desktop coding agent with shell and file access, on the human's **Windows** PC. Project: `platform`.
-- **Full access is on.** You won't get permission prompts, so you must stop and ask in chat before any action listed in §2.2. Don't run commands that delete, move or overwrite files outside `{{WORKSPACE_PATH}}`.
+- You are running inside **T3 Code**, a desktop coding agent with shell and file access, on the human's **Windows** PC. Project folder: `E:\strykr-campaign` (a new, empty git repo; it has no commits yet). The other projects in T3 Code are out of scope.
+- **Full access is on.** You won't get permission prompts, so you must stop and ask in chat before any action listed in §2.2. Don't run commands that delete, move or overwrite files outside `E:\strykr-campaign\`.
 - Use **PowerShell** syntax for shell commands.
 - **Branch:** work on `strykr-launch`. Never commit to `master`. Don't push anywhere without approval.
 - **Secrets:** put keys and tokens only in `.env.local`. Check that `.gitignore` covers it before you create it. Never echo a secret value.
@@ -50,7 +51,7 @@ Rules:
 - Before you install or sign up for anything, name the tool, say why it's needed, confirm it's free, and give the exact command (e.g., `winget install Inkscape.Inkscape` or `npm i -D qrcode`). Ask first.
 - Don't use paid tiers or free trials that need a credit card.
 - If you suggest a substitute for a tool, give the reason and get approval.
-- **Workspace:** `{{WORKSPACE_PATH}}` (default: `E:\strykr-campaign\`). Put outputs in `\flyers`, `\qr`, `\site`, `\copy` and `\logs`. Create these folders only after Stage 0 is approved.
+- **Workspace:** `E:\strykr-campaign\`. Put outputs in `\flyers`, `\qr`, `\site`, `\copy` and `\logs`. Create these folders only after Stage 0 is approved.
 
 ## 4. Goal
 By **{{DEADLINE — e.g., Dec 5, 2026, 9 PM MT}}**, deliver:
@@ -171,7 +172,7 @@ Deliver: all files with their paths, live URLs, the posting log, test evidence, 
 - Retry a failed read at most 2 times. Then report the error, the evidence, and the next action.
 - Before you repeat any external action (a post, an email, a publish), check whether the first attempt partly went through, so nothing gets duplicated.
 - If a requirement is ambiguous, quote the disputed wording and ask for one decision.
-- **Full-access guardrails (T3 Code):** no `rm -r`, `Remove-Item -Recurse`, `git push --force`, `git reset --hard`, or writes to system folders. Never install global packages without approval. Never touch other projects or threads in the `platform` workspace.
+- **Full-access guardrails (T3 Code):** no `rm -r`, `Remove-Item -Recurse`, `git push --force`, `git reset --hard`, or writes to system folders. Never install global packages without approval. Never touch folders outside `E:\strykr-campaign` except for read-only inventory.
 - **Model limits:** if a step fails twice or the output looks truncated, stop. Report what happened and suggest splitting the step or switching to a stronger model. Don't keep guessing.
 
 ## 8. Decisions needed before Stage 1 (agent asks these, one line each)
